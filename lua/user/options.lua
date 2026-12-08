@@ -55,8 +55,8 @@ vim.opt.termguicolors = true
 vim.opt.signcolumn = "yes"
 
 -- Enable OSC52 clipboard support when using SSH
-if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
-  vim.g.clipboard = 'osc52'
+if vim.env.SPACETERM or vim.env.SSH_TTY then
+  vim.g.clipboard = "osc52"
 end
 
 -- Enable access to System Clipboard

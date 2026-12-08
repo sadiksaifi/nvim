@@ -18,6 +18,10 @@ return {
         async = true,
         lsp_format = "fallback",
       },
+      format_on_save = {
+        timeout_ms = 2000,
+        lsp_format = "never",
+      },
       formatters_by_ft = {
         go = { "golangci-lint" },
         astro = { "oxfmt", "biome", "prettierd", stop_after_first = true },
