@@ -19,6 +19,14 @@ vim.keymap.set("n", "%", "%zz", { desc = "Jump to matching bracket and center" }
 vim.keymap.set("n", "*", "*zz", { desc = "Search for word under cursor and center" })
 vim.keymap.set("n", "#", "#zz", { desc = "Search backward for word under cursor and center" })
 
+-- Bypass tag filename expansion for literal LSP paths like $medId/index.tsx.
+vim.keymap.set("n", "<C-]>", function()
+  if #vim.lsp.get_clients({ bufnr = 0, method = "textDocument/definition" }) > 0 then
+    return "<Cmd>lua vim.lsp.buf.definition()<CR>"
+  end
+  return "<C-]>"
+end, { expr = true, desc = "Jump to LSP definition or tag" })
+
 -- Copy current file path to clipboard
 vim.keymap.set("n", "<leader>cp", function()
   local path = vim.fn.expand("%:p:~")
