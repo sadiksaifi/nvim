@@ -34,6 +34,8 @@ return {
       },
     },
     config = function()
+      local project_tools = require("user.project_tools")
+
       local function translate_ts_diagnostic_message(message, code)
         local ok, translator = pcall(require, "ts-error-translator")
         if not ok then
@@ -109,7 +111,6 @@ return {
       -- List your LSP servers here.
       local servers = {
         bashls = {},
-        biome = {},
         vtsls = {
           root_dir = legacy_typescript_root_dir,
           settings = {
@@ -127,7 +128,7 @@ return {
         },
         cssls = {},
         eslint = {
-          autostart = false,
+          root_dir = project_tools.linter_root("eslint"),
           cmd = { "vscode-eslint-language-server", "--stdio", "--max-old-space-size=12288" },
           settings = { format = false },
         },
@@ -184,7 +185,7 @@ return {
         },
         marksman = {},
         oxlint = {
-          root_markers = { ".oxlintrc.json" },
+          root_dir = project_tools.linter_root("oxlint"),
         },
         sqls = {},
         tailwindcss = {
@@ -313,41 +314,13 @@ return {
           root_markers = config.root_markers,
         })
 
-        -- Enable the server (with autostart setting if specified)
-        if config.autostart == false then
-          -- Don't auto-enable servers with autostart = false
-          -- Users can manually enable with :lua vim.lsp.enable(name)
-        else
-          vim.lsp.enable(name)
-        end
+        vim.lsp.enable(name)
       end
-
-      -- Biome for JSON linting in non-biome projects (trailing commas, etc.)
-      -- Regular biome (from servers table) handles biome-configured projects.
-      vim.lsp.config("biome_json", {
-        cmd = { "biome", "lsp-proxy" },
-        capabilities = capabilities,
-        filetypes = { "json", "jsonc" },
-        root_dir = function(bufnr, on_dir)
-          local fname = vim.api.nvim_buf_get_name(bufnr)
-          local has_biome_config = vim.fs.find({ "biome.json", "biome.jsonc" }, {
-            path = fname,
-            upward = true,
-            stop = vim.uv.os_homedir(),
-          })[1]
-          if has_biome_config then
-            return
-          end
-          on_dir(vim.fn.fnamemodify(fname, ":h"))
-        end,
-      })
-      vim.lsp.enable("biome_json")
 
       -- Setup Mason for managing external LSP servers
       require("mason").setup({ ui = { border = "rounded" } })
       require("mason-lspconfig").setup({
-        -- Servers are enabled explicitly above; automatic enabling would ignore
-        -- per-server `autostart = false` and can attach stale installed servers.
+        -- Enable only the servers configured above, not stale Mason installs.
         automatic_enable = false,
       })
     end,
