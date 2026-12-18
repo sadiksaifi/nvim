@@ -14,7 +14,7 @@ return {
   ---@type leader_k.Config
   opts = {
     base_url = "https://openrouter.ai/api/v1",
-    model = "deepseek/deepseek-v4.1-flash",
+    model = "deepseek/deepseek-v4.1-flash-1017",
     api_key = { env = "LEADER_K_OPENROUTER_API_KEY" },
     params = {
       reasoning = { effort = "none" },
