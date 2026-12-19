@@ -109,6 +109,21 @@ return {
           end
           return notify(message, level, opts)
         end
+
+        -- The explorer only skips missing parent folders for unstaged
+        -- deletions (" D"), so a staged deletion ("D ") of a whole folder
+        -- leaves a ghost entry for it. Report staged deletions as unstaged.
+        local git = require("snacks.explorer.git")
+        local update = git._update
+        ---@diagnostic disable-next-line: duplicate-set-field
+        git._update = function(cwd, results)
+          for _, s in ipairs(results) do
+            if s.status == "D " then
+              s.status = " D"
+            end
+          end
+          return update(cwd, results)
+        end
       end,
     })
   end,
