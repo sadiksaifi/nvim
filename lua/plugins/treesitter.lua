@@ -1,11 +1,9 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  build = function()
-    require("nvim-treesitter.install").update({ with_sync = true })
-  end,
-  event = { "BufEnter" },
-  opts = {
-    ensure_installed = {
+  lazy = false,
+  build = ":TSUpdate",
+  config = function()
+    local languages = {
       "bash",
       "lua",
       "vim",
@@ -24,13 +22,24 @@ return {
       "markdown_inline",
       "json",
       "yaml",
-    },
-    sync_install = false,
-    highlight = {
-      enable = true,
-    },
-    indent = {
-      enable = true,
-    },
-  },
+    }
+
+    if vim.fn.executable("tree-sitter") == 1 then
+      require("nvim-treesitter").install(languages)
+    end
+
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("user_treesitter", { clear = true }),
+      callback = function(event)
+        local lang = vim.treesitter.language.get_lang(event.match)
+        if not vim.tbl_contains(languages, lang) or not vim.treesitter.language.add(lang) then
+          return
+        end
+        vim.treesitter.start(event.buf, lang)
+        if vim.treesitter.query.get(lang, "indents") then
+          vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end,
+    })
+  end,
 }

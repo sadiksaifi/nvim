@@ -145,7 +145,7 @@ return {
               -- jsonls reports JSONC trailing commas/comments as parser diagnostics
               -- (codes 519/521). Keep schema diagnostics, but drop these false positives.
               if result and result.diagnostics then
-                local bufnr = vim.uri_to_bufnr(result.uri)
+                local bufnr = vim.uri.to_buf(result.uri)
                 if vim.bo[bufnr].filetype == "jsonc" then
                   result.diagnostics = vim.tbl_filter(function(diagnostic)
                     local code = tostring(diagnostic.code or "")
