@@ -1,4 +1,5 @@
 {
+  "blame.nvim": { "branch": "main", "commit": "179da7aaacce7c52874af636255ede72dd6fe796" },
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
   "conform.nvim": { "branch": "master", "commit": "d016443b1275c990cb7b278777e1129ee403191f" },
   "copilot.lua": { "branch": "master", "commit": "aef4a6a7a97df9bfc66bb3f2593d87aabdb3c79c" },
