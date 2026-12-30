@@ -14,7 +14,9 @@ local excluded_paths = {
   ".alchemy",
   ".vercel",
   ".turbo",
-  "out"
+  "out",
+  "vendor",
+  "third_party",
 }
 
 return {
